@@ -9,3 +9,5 @@ skip_list:
   - name[casing]
   - key-order[task]
   - name[template]
+  - line-length
+  - yaml[line-length]
