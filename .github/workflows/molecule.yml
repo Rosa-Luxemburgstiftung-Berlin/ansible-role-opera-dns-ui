@@ -6,6 +6,10 @@ on:
   push:
   schedule:
     - cron: "20 6 * * 1"
+
+defaults:
+  run:
+    working-directory: ansible-role-opera-dns-ui
 jobs:
   molecule:
     name: molecule
@@ -47,9 +51,8 @@ jobs:
 
       - name: run molecule tests
         run: molecule test
-        working-directory: 'ansible-role-opera-dns-ui'
         env:
           PY_COLORS: '1'
           ANSIBLE_FORCE_COLOR: '1'
           MOLECULE_DISTRO: ${{ matrix.distro }}
-          ANSIBLE_ROLES_PATH: '.'
+          ANSIBLE_ROLES_PATH: '../../../'
